@@ -1,6 +1,10 @@
 
 ![](https://github.com/fuchstim/horton/raw/master/images/logo.png)
 
+<p align="center">
+  <a href="https://github.com/fuchstim/horton/wiki/Usage#quick-start"><strong>Quick Start »</strong></a>
+</p>
+
 1. <a href="#what">What Is Horton?</a>
 1. <a href="#problem">What Problem Does Horton Solve?</a>
 1. <a href="#how">How Does Horton Work?</a>
