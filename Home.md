@@ -8,6 +8,7 @@
 1. <a href="#what">What Is Horton?</a>
 1. <a href="#problem">What Problem Does Horton Solve?</a>
 1. <a href="#how">How Does Horton Work?</a>
+1. <a href="#example">Usage Example</a>
 
 
 <a name="what"></a>
@@ -29,3 +30,31 @@ Most of Horton revolves around a central `Queue Table`. After initializing and c
 These `Triggers` execute after every INSERT / UPDATE / DELETE statement (as configured), and append a row to the `Queue Table` containing minimal information about the operation that took place. Every time a row is appended to the `Queue Table`, the RDBMS notifies Horton— additionally, a periodic reconciliation job runs alongside this mechanism to make sure all queued rows are processed, even if a notification is missed.
 
 [![](https://mermaid.ink/img/pako:eNp1ktFOwzAMRX8l8vP2AxVCYhoSSAzB2jeCpqxx10hpXFIHNG37d5KWsY6NPCXOPXau4x2UpBEyqCx9lbXyLIqZdNKJuLqw3njV1kLCcj5b5BKGeFraeCzZkBvpe4YaXLFaW3yTkFPwJYoiHSW8n1Q1eSa3-ggYTuqHPiheU3DEXMstptPbfeHNZoO-E4_P-f2yEMYx7a-kHhKg01d8Depk7FRmQPETHa-s6Rgd-r-30Ty50tjxzUBgY5iP4VFR1bbWlCq1LHq9O51-G3P58nObjthUP9DR57_kTUJf0BvSEbF2K1qytjvnLl7WF5Tw1LvuBJOEIwETaNA3yug4LbtESuAam_hJWdxqrFSwnDp5iFIVmPKtKyFjH3ACodWKcW5UbHwDWaVsF6OoDZNfDBPYD-LhG7dF3ko?type=png)](https://mermaid.live/edit#pako:eNp1ktFOwzAMRX8l8vP2AxVCYhoSSAzB2jeCpqxx10hpXFIHNG37d5KWsY6NPCXOPXau4x2UpBEyqCx9lbXyLIqZdNKJuLqw3njV1kLCcj5b5BKGeFraeCzZkBvpe4YaXLFaW3yTkFPwJYoiHSW8n1Q1eSa3-ggYTuqHPiheU3DEXMstptPbfeHNZoO-E4_P-f2yEMYx7a-kHhKg01d8Depk7FRmQPETHa-s6Rgd-r-30Ty50tjxzUBgY5iP4VFR1bbWlCq1LHq9O51-G3P58nObjthUP9DR57_kTUJf0BvSEbF2K1qytjvnLl7WF5Tw1LvuBJOEIwETaNA3yug4LbtESuAam_hJWdxqrFSwnDp5iFIVmPKtKyFjH3ACodWKcW5UbHwDWaVsF6OoDZNfDBPYD-LhG7dF3ko)
+
+<a name="example"></a>
+## Usage Example
+```typescript
+import horton from '@horton/core';
+
+import mailer from './utils/mailer';
+
+const horton = new Horton({
+  connectionOptions: { ... },
+  tableListeners: { 
+    users: {
+      operations: [ 'INSERT' ],
+      recordColumns: [ 'email', 'first_name' ],
+    },
+  },
+});
+
+horton.on('users:INSERT', async event => {
+  const { first_name, email } = event.current;
+
+  await mailer.send({
+    email,
+    subject: `Welcome, ${first_name}!`,
+    body: `Welcome to our revolutionary SaaS startup!`,
+  });
+});
+```
