@@ -53,7 +53,7 @@ For a detailed list of inherited connection options, refer to the [Node-Postgres
     table_name: [ 'INSERT' ], // Will listen for INSERT operations on table_name
     another_table: {
       operations: [ 'INSERT', 'UPDATE', ], // Listen for INSERT and UPDATE operations
-      recordColumns: [ 'id' ], // Only include 'id' column values in event payloads (event.current[column_name] and event.previous[column_name])
+      recordColumns: [ 'id' ], // Only include 'id' column values in event payloads (event.currentRecord[column_name] and event.previousRecord[column_name])
     }
   }
 }

@@ -59,8 +59,8 @@ horton.on('users:INSERT', async event => {
 });
 
 horton.on('users:UPDATE', async event => {
-  const { username: oldUsername, password: oldPassword } = event.previous;
-  const { first_name, email, username: newUsername, password: newPassword } = event.current;
+  const { username: oldUsername, password: oldPassword } = event.previousRecord;
+  const { first_name, email, username: newUsername, password: newPassword } = event.currentRecord;
 
   if(oldUsername !== newUsername) {
     await mailer.send({
