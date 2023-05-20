@@ -42,8 +42,8 @@ const horton = new Horton({
   connectionOptions: { ... },
   tableListeners: { 
     users: {
-      operations: [ 'INSERT' ],
-      recordColumns: [ 'email', 'first_name' ],
+      operations: [ 'INSERT', 'UPDATE' ],
+      recordColumns: [ 'username', 'email', 'first_name', 'password' ],
     },
   },
 });
@@ -56,5 +56,26 @@ horton.on('users:INSERT', async event => {
     subject: `Welcome, ${first_name}!`,
     body: `Welcome to our revolutionary SaaS startup!`,
   });
+});
+
+horton.on('users:UPDATE', async event => {
+  const { username: oldUsername, password: oldPassword } = event.previous;
+  const { first_name, email, username: newUsername, password: newPassword } = event.current;
+
+  if(oldUsername !== newUsername) {
+    await mailer.send({
+      email,
+      subject: `You changed your username`,
+      body: `Hello ${first_name},\nYou changed your username from ${oldUsername} to ${newUsername}`,
+    });
+  }
+
+  if(oldPassword !== newPassword) {
+    await mailer.send({
+      email,
+      subject: `You changed your password`,
+      body: `Hello ${first_name},\nYou changed your password`,
+    });
+  }
 });
 ```
