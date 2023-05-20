@@ -10,7 +10,7 @@
 <a name="quick-start"></a>
 ## Quick Start
 ```typescript
-import Horton from '@horton/core'
+import Horton from '@horton/core';
 
 const horton = new Horton({
   connectionOptions: { // See 'Database Connection Options' for details
